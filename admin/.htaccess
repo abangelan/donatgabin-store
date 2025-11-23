@@ -1,0 +1,36 @@
+# Security untuk Admin Panel
+# Deny access to sensitive files
+<Files "*.php">
+    # Allow access only to specific files
+</Files>
+
+# Protect against direct access to admin without login
+RewriteEngine On
+
+# Redirect semua akses ke admin (kecuali login.php) ke login jika belum login
+RewriteCond %{REQUEST_URI} !^/bangelan/admin/login\.php
+RewriteCond %{REQUEST_URI} !^/bangelan/admin/logout\.php
+RewriteCond %{REQUEST_URI} ^/bangelan/admin/
+RewriteCond %{HTTP_COOKIE} !PHPSESSID
+RewriteRule ^(.*)$ login.php [L,R=302]
+
+# Protect important directories
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh|sql)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Prevent access to backup files
+<FilesMatch "(^#.*#|\.(bak|config|dist|fla|inc|ini|log|psd|sh|sql|sw[op])|~)$">
+    Order allow,deny
+    Deny from all
+    Satisfy All
+</FilesMatch>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

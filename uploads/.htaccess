@@ -1,0 +1,14 @@
+# Allow image files only
+<FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+    Allow from all
+</FilesMatch>
+
+# Deny access to other file types
+<FilesMatch "\.">
+    Deny from all
+</FilesMatch>
+
+# Re-allow images
+<FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+    Allow from all
+</FilesMatch>
